@@ -102,14 +102,14 @@ qualis <- readxl::read_xlsx(list.files(
 
 ```{r geobr-data, cache = TRUE, cache.path = "cache/geobr-data/", eval = curl::has_internet()}
 # reading BR geospatial data from IPEA
-geoBRdata <- geobr::list_geobr()$year[3]
+geoBRdata <- geobr::list_geobr()$year
 # reading BR geospatial data from IPEA
-last.update <-
-  as.numeric(strsplit(geoBRdata, ", ")[[1]][length(strsplit(geoBRdata, ", ")[[1]]) - 1])
+last.update <- geoBRdata[3]
+
 states <-
   geobr::read_state(
-    code_state = "all",
     year = last.update,
+    code_state = "all",
     simplified = TRUE,
     showProgress = FALSE
   )
@@ -537,6 +537,8 @@ produtos.detalhes.sucupira <- produtos.detalhes.sucupira %>%
     cited_by_patents_count = NA,
     cited_by_videos_count = NA,
     cited_by_podcasts_count = NA,
+    cited_by_seminars_count = NA,
+    cited_by_accounts_count = NA,
     cited_by_posts_count = NA,
     mendeley = NA,
     score = NA,
@@ -633,6 +635,10 @@ for (item in 1:nrow(produtos.sucupira)) {
       doi_with_metrics$cited_by_videos_count
     produtos.detalhes.sucupira$cited_by_podcasts_count[matches] <-
       doi_with_metrics$cited_by_podcasts_count
+    produtos.detalhes.sucupira$cited_by_seminars_count[matches] <- 
+      doi_with_metrics$cited_by_seminars_count
+    produtos.detalhes.sucupira$cited_by_accounts_count[matches] <- 
+      doi_with_metrics$cited_by_accounts_count
     produtos.detalhes.sucupira$cited_by_posts_count[matches] <-
       doi_with_metrics$cited_by_posts_count
     produtos.detalhes.sucupira$mendeley[matches] <-
@@ -738,6 +744,29 @@ for (item in 1:nrow(issn.unique)) {
 
 ```{r dimensions-doi-sucupira, cache = TRUE, cache.path = "cache/dimensions-doi-sucupira/", eval = all(has.metricas.doi.sucupira, curl::has_internet())}
 # add to data.frame
+```
+
+### **Produção ODS**
+
+```{r producao-ods, eval = has.sucupira.files, cache = TRUE, cache.path = "cache/ods/", cache.extra = list(curl::has_internet(), tools::md5sum(c("Scripts/classificar-ods.R", "Scripts/resumos-ods.R", "cache/ods-resumos.rds")))}
+sheet <- "Produções - Detalhes"
+source("Scripts/read-xlsx-sucupira.R", local = knitr::knit_global())
+source("Scripts/resumos-ods.R", local = knitr::knit_global())
+source("Scripts/classificar-ods.R", local = knitr::knit_global())
+source("Scripts/table-with-buttons.R", local = knitr::knit_global())
+
+produtos <- producao_ods(sucupira.raw)
+resumos <- resumos_ods(produtos$DOI)
+classificacao <- classificar_ods(resumos)
+tabela_ods <- produtos |>
+  dplyr::left_join(classificacao, by = "DOI") |>
+  dplyr::select(-analisado) |>
+  dplyr::mutate(
+    Título = htmltools::htmlEscape(Título),
+    Tipo = htmltools::htmlEscape(Tipo),
+    DOI = sprintf('<a href="https://doi.org/%s" target="_blank" rel="noopener">%s</a>',
+                  htmltools::htmlEscape(DOI, attribute = TRUE), htmltools::htmlEscape(DOI))
+  )
 ```
 
 ## **Check HAS**

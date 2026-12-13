@@ -27,6 +27,7 @@ fontawesome
 geobr
 glue
 ggplot2
+ggalluvial
 ggpubr
 ggraph
 ggtext
@@ -37,6 +38,8 @@ gtsummary
 hrbrthemes
 htmlwidgets
 httpuv
+xml2
+htmltools
 httr
 igraph
 janitor
@@ -82,6 +85,7 @@ stringr
 svDialogs
 tau
 terra
+text2sdg
 tidyverse
 tibble
 tidyr
@@ -89,7 +93,6 @@ purrr
 forcats
 tinytable
 tinytex
-NLP
 tm
 tools
 units
