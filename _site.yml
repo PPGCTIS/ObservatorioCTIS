@@ -3,23 +3,30 @@ title: Observatório
 date: '`r format(Sys.Date())`'
 author:
   - name: Arthur de Sá Ferreira
-  - email: "arthur_sf@icloud.com"
-repository_url: https://github.com/FerreiraAS
+repository_url: !expr yaml::read_yaml("_programa.yml")$repository_url
 creative_commons: CC BY-NC
 output_dir: docs
-includes:
+include:
   - header.html
   - google-translate.html
   - footer.html
-excludes:
+exclude:
   - CITATION.bib
   - LICENSE (Apache).txt
   - repository-open-graph-observatorio.png
+  # A exclusão de recursos não impede a renderização de um .Rmd.
   - 1_inicio.html
   - 2_caches.html
-  - autoavaliacao.log
+  - "*.log"
+  - "**/*.log"
   - cache
+  - Impacto
+  - "Lattes xml"
+  - _Modelos
+  - "*.zip"
   - Metrics
+  # Scripts/site.R copia apenas os dois logotipos após a renderização.
+  - PPG
   - Scripts
   - Sucupira
   - tex
@@ -44,6 +51,8 @@ navbar:
           href: [programa.html#projeto-pesquisa]
         - text: "Agendas de pesquisa"
           href: [programa.html#agendas-pesquisa]
+        - text: "Políticas de pesquisa com IA"
+          href: [programa.html#politicas-ia]
         - text: "Financiadores"
           href: [programa.html#financiadores]
         - text: "Infraestrutura"
@@ -88,7 +97,7 @@ navbar:
         - text: "Encerrados"
           href: [pessoas.html#encerrados]
         - text: "Bacharelado"
-          href: [pessoas.html#bacharelado]
+          href: [pessoas.html#graduacao]
         - text: "Grupos de pesquisa"
           href: [pessoas.html#grupos-pesquisa]
         - text: "Participantes externos"
@@ -191,7 +200,7 @@ navbar:
         - text: "Impacto científico"
           href: [impactos.html#impacto-cientifico]
         - text: "Impacto tecnológico/econômico"
-          href: [impactos.html#impacto-tecnologico]
+          href: [impactos.html#impacto-tecnologico-economico]
         - text: "Impacto sociocultural"
           href: [impactos.html#impacto-sociocultural]
         - text: "Ações durante a pandemia"
@@ -272,30 +281,9 @@ navbar:
         - text: "2010-2012"
           icon: "fa-file-pdf"
           href: [autoavaliacao-2010-2012.pdf]
-  right:
-    - text: ""
-      icon: "fa-share-nodes"
-      menu:
-        - text: "E-mail"
-          icon: "fa-envelope"
-          href: [mailto:felipe.reis@ifrj.edu.br]
-        - text: "Site"
-          icon: "fa-globe"
-          href: [https://www.ifrj.edu.br/cursos-pos-graduacao/stricto-sensu/ppgctis]
-        - text: "Instagram"
-          icon: "fa-instagram"
-          href: [https://www.instagram.com/ppgctis.ifrj]
-        - text: "Facebook"
-          icon: "fa-facebook"
-          href: [https://www.facebook.com/]
-        - text: "Observatório CAPES"
-          icon: "fa-binoculars"
-          href: [https://sucupira-v2.capes.gov.br/observatorio/detalhamento/programas/210531]
-    - text: ""
-      icon: "fa-github"
-      href: [https://github.com/FerreiraAS/observatorio]
+  right: !expr yaml::read_yaml("_programa.yml")$navbar$right
 
-href: https://ppgctis.github.io/ObservatorioCTIS/
+href: !expr yaml::read_yaml("_programa.yml")$href
 
 output:
   html_document:
@@ -304,7 +292,7 @@ output:
     includes:
       in_header: [favicon.html, header.html]
       before_body: [google-translate.html]
-      after_body: [footer.html]
+    pandoc_args: ["--lua-filter=Scripts/rodape.lua"]
     css:
       - ./CSS/index.css
       - ./CSS/generic.css
