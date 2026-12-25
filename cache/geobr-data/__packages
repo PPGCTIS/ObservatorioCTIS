@@ -1,10 +1,3 @@
-base
-methods
-datasets
-utils
-grDevices
-graphics
-stats
 alluvial
 anytime
 BBmisc
@@ -32,7 +25,6 @@ ggpubr
 ggraph
 ggtext
 ggwordcloud
-grid
 gridExtra
 gtsummary
 hrbrthemes
@@ -94,7 +86,6 @@ forcats
 tinytable
 tinytex
 tm
-tools
 units
 sm
 zoo
@@ -106,3 +97,7 @@ cssparser
 packup
 rcrossref
 rscopus
+DBI
+googleLanguageR
+RSQLite
+uuid
